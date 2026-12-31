@@ -4,7 +4,6 @@
 Convert a `Tables.jl`-compliant object `X` into a vector of column vectors.
 If `X` is already a vector, return it unchanged.
 """
-
 function separate_columns(x_table)
     @assert Tables.istable(x_table)
     x_cols = Tables.columns(x_table)
