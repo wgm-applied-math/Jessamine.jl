@@ -167,7 +167,6 @@ end
 Given a single-element array, return its element.
 Calls @assert to ensure that there's only one element.
 """
-
 function v_unconvert(xv::AbstractArray)
     @assert length(xv) == 1
     return xv[1]
@@ -645,7 +644,6 @@ end
 
 Specialization that allocates less memory along the way.
 """
-
 function run_genome_to_last(
         g_spec::GenomeSpec,
         genome::Genome,

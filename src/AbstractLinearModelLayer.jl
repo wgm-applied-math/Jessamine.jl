@@ -11,7 +11,7 @@ abstract type AbstractLinearModelResult <: AbstractModelResult end
 
 """
 A `BasicLinearModelResult` has a vector of coefficients
-plust a bias or intercept.
+plus a bias or intercept.
 
 """
 @kwdef struct BasicLinearModelResult <: AbstractLinearModelResult
@@ -66,7 +66,6 @@ end
 
 Return `dot(x, coefficients(lmr)) + intercept(lmr)`.
 """
-
 function model_predict(
         lmr::AbstractLinearModelResult, x::AbstractArray;
         kw_args...

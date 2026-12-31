@@ -11,7 +11,6 @@ arrays to form a new block.
 The resulting recombined blocks are used to build a new `Genome`.
 No mutations are applied.
 """
-
 function recombine(rng::AbstractRNG, g_left::Genome, g_right::Genome)
     @assert length(g_left.instruction_blocks) == length(g_right.instruction_blocks)
     mixed = similar(g_left.instruction_blocks)

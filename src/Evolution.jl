@@ -585,7 +585,6 @@ calling `next_generation`, and if so, the loop stops.
 Passed to `next_generation()`.
 
 """
-
 function evolution_loop(
         rng::AbstractRNG,
         g_spec::GenomeSpec,
