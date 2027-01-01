@@ -561,6 +561,21 @@ function to_expr(::Minimum, cs, operands)
     end
 end
 
+# As of Julia 1.14, there's a different compiler front end somewhere,
+# and this no longer works inside a macro:
+# ```
+# return quote
+#   global f
+#   f(..) = ...
+# end
+# ```
+# Instead, you have to do this#
+# ```
+# return quote
+#   $(esc(:f))(..) = ...
+# end
+# ```
+
 macro define_unary_op(struct_name, function_name)
     return quote
         export $struct_name
@@ -570,12 +585,9 @@ macro define_unary_op(struct_name, function_name)
         export $(Symbol(string(struct_name) * "Divide"))
         @doc "Return `"*string($function_name)*"` of the operand"
         struct $struct_name <: AbstractUnaryOp end
-        global short_show
-        short_show(io::IO, ::($struct_name)) = print(io, string($function_name))
-        global un_op_eval
-        un_op_eval(::($struct_name), t) = ($function_name).(t)
-        global to_expr
-        to_expr(::($struct_name), expr) = :($($function_name).($expr))
+        $(esc(:short_show))(io::IO, ::($struct_name)) = print(io, string($function_name))
+        $(esc(:un_op_eval))(::($struct_name), t) = ($function_name).(t)
+        $(esc(:to_expr))(::($struct_name), expr) = :($($function_name).($expr))
         @doc "Return `"*string($function_name)*"` applied to the sum of the operands"
         const $(esc(Symbol(string(struct_name) * "Add"))) = UnaryComposition{$struct_name, Add}
         @doc "Return `"*string($function_name)*"` applied to the result of subtraction of the operands"
